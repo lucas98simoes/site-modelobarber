@@ -1,0 +1,470 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#0A0A0A">
+<title>FERRO — Barbearia</title>
+<meta name="description" content="FERRO Barbearia — corte de precisão. Agende pelo WhatsApp ou online.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700;800&family=Playfair+Display:ital@1&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --background:#0A0A0A;
+    --foreground:#FAFAFA;
+    --muted:#1A1A1A;
+    --muted-foreground:#737373;
+    --accent:#FF3D00;
+    --accent-foreground:#0A0A0A;
+    --border:#262626;
+    --border-hover:#3A3A3A;
+    --input:#1A1A1A;
+    --card:#0F0F0F;
+
+    --font-sans:'Inter Tight', system-ui, sans-serif;
+    --font-display:'Playfair Display', Georgia, serif;
+    --font-mono:'JetBrains Mono', 'Fira Code', monospace;
+
+    --ease: cubic-bezier(0.25,0,0,1);
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    background:var(--background);
+    color:var(--foreground);
+    font-family:var(--font-sans);
+    line-height:1.6;
+    overflow-x:hidden;
+    letter-spacing:-0.01em;
+    position:relative;
+  }
+  /* subtle noise grain overlay */
+  body::before{
+    content:'';
+    position:fixed;inset:0;pointer-events:none;z-index:2000;opacity:0.035;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+  a{color:inherit;text-decoration:none;}
+  ::selection{background:var(--accent);color:var(--accent-foreground);}
+  .container{max-width:1200px;margin:0 auto;padding:0 24px;}
+  @media(min-width:768px){.container{padding:0 48px;}}
+  @media(min-width:1100px){.container{padding:0 64px;}}
+  section{position:relative;}
+  .label{
+    font-family:var(--font-mono);font-size:12px;letter-spacing:0.2em;text-transform:uppercase;
+    color:var(--muted-foreground);display:flex;align-items:center;gap:12px;
+  }
+  .label .bar{width:32px;height:2px;background:var(--accent);}
+  .divider{border-top:1px solid var(--border);}
+
+  h1,h2,h3{font-weight:700;line-height:1.1;letter-spacing:-0.04em;}
+
+  /* BUTTONS */
+  .btn{
+    display:inline-flex;align-items:center;gap:10px;
+    font-family:var(--font-sans);font-weight:600;text-transform:uppercase;letter-spacing:0.1em;
+    font-size:13px;cursor:pointer;transition:all 150ms;white-space:nowrap;border:none;background:none;
+  }
+  .btn:active{transform:translateY(1px);}
+  .btn-primary{
+    color:var(--accent);padding:14px 0;position:relative;
+  }
+  .btn-primary .underline{position:absolute;left:0;bottom:8px;height:2px;width:100%;background:var(--accent);transform:scaleX(1);transform-origin:left;transition:transform 150ms;}
+  .btn-primary:hover .underline{transform:scaleX(1.08);}
+  .btn-outline{
+    border:1px solid var(--foreground);color:var(--foreground);padding:16px 32px;
+  }
+  .btn-outline:hover{background:var(--foreground);color:var(--background);}
+
+  /* NAV */
+  header{position:fixed;top:0;left:0;right:0;z-index:900;padding:28px 0;transition:background 200ms, padding 200ms;}
+  header.scrolled{background:rgba(10,10,10,0.92);backdrop-filter:blur(8px);padding:16px 0;border-bottom:1px solid var(--border);}
+  .nav-inner{display:flex;align-items:center;justify-content:space-between;}
+  .logo{font-family:var(--font-sans);font-weight:800;font-size:20px;letter-spacing:-0.02em;}
+  .logo span{color:var(--accent);}
+  nav ul{list-style:none;display:flex;gap:40px;align-items:center;}
+  nav a{font-family:var(--font-mono);font-size:12px;letter-spacing:0.1em;text-transform:uppercase;color:var(--muted-foreground);transition:color 150ms;}
+  nav a:hover{color:var(--foreground);}
+  .menu-btn{display:none;background:none;border:none;color:var(--foreground);font-size:24px;cursor:pointer;}
+  @media(max-width:860px){
+    nav ul{position:fixed;top:0;right:-100%;height:100vh;width:78%;background:var(--background);border-left:1px solid var(--border);flex-direction:column;justify-content:center;gap:36px;transition:right 300ms var(--ease);}
+    nav ul.open{right:0;}
+    .menu-btn{display:block;}
+  }
+
+  /* HERO */
+  .hero{min-height:100vh;min-height:100svh;display:flex;align-items:center;padding-top:120px;padding-bottom:80px;position:relative;overflow:hidden;}
+  @media(max-width:760px){
+    .hero{min-height:auto;padding-top:104px;padding-bottom:56px;align-items:flex-start;}
+  }
+  .hero-bg-text{
+    position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);
+    font-size:clamp(200px,30vw,440px);font-weight:800;
+    color:rgba(250,250,250,0.035);
+    white-space:nowrap;z-index:0;letter-spacing:-0.05em;user-select:none;pointer-events:none;
+    line-height:1;
+  }
+  @media(max-width:760px){.hero-bg-text{font-size:clamp(140px,42vw,260px);}}
+  .hero-inner{position:relative;z-index:1;opacity:0;transform:translateY(20px);animation:in .6s var(--ease) forwards .1s;}
+  @keyframes in{to{opacity:1;transform:translateY(0);}}
+  .hero h1{font-size:clamp(52px,9vw,128px);color:var(--foreground);max-width:1000px;}
+  @media(max-width:760px){.hero h1{font-size:clamp(40px,12vw,56px);letter-spacing:-0.03em;}}
+  .hero h1 em{font-style:normal;color:var(--accent);}
+  .hero-sub{display:flex;justify-content:space-between;align-items:flex-end;gap:40px;margin-top:48px;flex-wrap:wrap;border-top:1px solid var(--border);padding-top:32px;}
+  @media(max-width:760px){
+    .hero-sub{flex-direction:column;align-items:flex-start;gap:28px;margin-top:32px;padding-top:24px;}
+  }
+  .hero-sub p{max-width:420px;font-size:18px;color:var(--muted-foreground);}
+  @media(max-width:760px){.hero-sub p{font-size:16px;}}
+  .btn-row{display:flex;gap:36px;align-items:center;flex-wrap:wrap;}
+  @media(max-width:760px){.btn-row{gap:24px;width:100%;}
+    .btn-row .btn-outline{flex:1;justify-content:center;}
+  }
+
+  /* MARQUEE STRIP */
+  .strip{border-top:1px solid var(--border);border-bottom:1px solid var(--border);padding:20px 0;overflow:hidden;background:var(--muted);}
+  .marquee{display:flex;gap:60px;white-space:nowrap;width:max-content;animation:scroll 26s linear infinite;}
+  .marquee span{font-family:var(--font-mono);font-size:13px;letter-spacing:0.15em;text-transform:uppercase;color:var(--muted-foreground);}
+  .marquee span.accent{color:var(--accent);}
+  @keyframes scroll{from{transform:translateX(0);}to{transform:translateX(-50%);}}
+
+  /* SECTION HEAD */
+  .section-head{display:grid;grid-template-columns:1fr;gap:20px;padding:100px 0 64px;}
+  @media(min-width:860px){.section-head{grid-template-columns:5fr 7fr;align-items:end;}}
+  .section-head h2{font-size:clamp(36px,5.5vw,64px);}
+  .section-head p{color:var(--muted-foreground);font-size:17px;max-width:440px;}
+
+  /* HOW IT WORKS */
+  .steps{display:grid;grid-template-columns:1fr;border-top:1px solid var(--border);}
+  @media(min-width:860px){.steps{grid-template-columns:repeat(3,1fr);}}
+  .step{padding:48px 32px;border-bottom:1px solid var(--border);position:relative;transition:background 150ms;}
+  @media(min-width:860px){.step{border-right:1px solid var(--border);}.step:last-child{border-right:none;}}
+  .step:hover{background:var(--muted);}
+  .step .n{font-family:var(--font-mono);font-size:14px;color:var(--border);transition:color 150ms;margin-bottom:24px;}
+  .step:hover .n{color:var(--accent);}
+  .step h3{font-size:24px;margin-bottom:12px;}
+  .step p{color:var(--muted-foreground);font-size:15px;max-width:280px;}
+
+  /* SERVICOS / PRICING */
+  .services-grid{display:grid;grid-template-columns:1fr;gap:0;border-top:1px solid var(--border);}
+  .service-row{display:flex;justify-content:space-between;align-items:baseline;padding:28px 4px;border-bottom:1px solid var(--border);gap:24px;transition:padding 150ms;}
+  .service-row:hover{padding-left:16px;}
+  .service-row .name{font-size:22px;font-weight:600;}
+  .service-row .desc{font-family:var(--font-mono);font-size:12px;color:var(--muted-foreground);margin-top:6px;letter-spacing:0.02em;}
+  .service-row .price{font-family:var(--font-mono);font-size:20px;color:var(--accent);white-space:nowrap;}
+
+  /* STATS */
+  .stats{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid var(--border);border-left:1px solid var(--border);}
+  .stat{border-right:1px solid var(--border);border-bottom:1px solid var(--border);padding:40px 28px;}
+  .stat b{font-size:clamp(36px,4vw,56px);display:block;font-weight:800;letter-spacing:-0.03em;}
+  .stat span{font-family:var(--font-mono);font-size:11px;color:var(--muted-foreground);letter-spacing:0.1em;text-transform:uppercase;}
+
+  /* TESTIMONIAL */
+  .testimonial{padding:120px 0;border-top:1px solid var(--border);}
+  .testimonial blockquote{
+    font-family:var(--font-display);font-style:italic;font-weight:400;
+    font-size:clamp(26px,4vw,44px);line-height:1.4;max-width:900px;color:var(--foreground);
+  }
+  .testimonial .who{margin-top:32px;font-family:var(--font-mono);font-size:12px;letter-spacing:0.1em;text-transform:uppercase;color:var(--muted-foreground);}
+
+  /* GALLERY */
+  .gallery{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--border);border:1px solid var(--border);}
+  .gallery img{width:100%;height:280px;object-fit:cover;filter:grayscale(60%) contrast(1.1);transition:filter 500ms, transform 500ms;display:block;}
+  .gallery a:hover img{filter:grayscale(0%);transform:scale(1.05);}
+  .gallery a{overflow:hidden;display:block;}
+  @media(max-width:860px){.gallery{grid-template-columns:1fr 1fr;}.gallery img{height:180px;}}
+
+  /* BOOKING CTA */
+  .cta{padding:140px 0;text-align:left;border-top:1px solid var(--border);position:relative;}
+  .cta-num{
+    position:absolute;top:0;right:0;font-family:var(--font-mono);font-size:clamp(120px,16vw,240px);
+    color:var(--muted);opacity:0.6;line-height:1;z-index:0;user-select:none;
+  }
+  .cta-content{position:relative;z-index:1;}
+  .cta h2{font-size:clamp(40px,7vw,88px);max-width:900px;}
+  .cta h2 em{font-style:normal;color:var(--accent);}
+  .cta-options{display:grid;grid-template-columns:1fr;gap:1px;background:var(--border);border:1px solid var(--border);margin-top:56px;max-width:800px;}
+  @media(min-width:700px){.cta-options{grid-template-columns:1fr 1fr;}}
+  .cta-opt{background:var(--background);padding:40px;transition:background 150ms;}
+  .cta-opt:hover{background:var(--muted);}
+  .cta-opt .label{margin-bottom:20px;}
+  .cta-opt h4{font-size:22px;margin-bottom:10px;}
+  .cta-opt p{color:var(--muted-foreground);font-size:14px;margin-bottom:24px;}
+  @media(max-width:640px){
+    .cta{padding:80px 0;}
+    .cta-num{display:none;}
+    .cta h2{font-size:clamp(34px,10vw,48px);}
+    .cta-options{margin-top:36px;}
+    .cta-opt{padding:28px 22px;}
+  }
+
+  /* FAQ */
+  .faq-item{border-bottom:1px solid var(--border);}
+  .faq-item:first-child{border-top:1px solid var(--border);}
+  .faq-q{padding:32px 0;display:flex;justify-content:space-between;align-items:center;cursor:pointer;gap:20px;}
+  .faq-q h4{font-size:20px;font-weight:600;}
+  .faq-icon{font-family:var(--font-mono);font-size:20px;color:var(--accent);flex-shrink:0;transition:transform 200ms;}
+  .faq-item.open .faq-icon{transform:rotate(45deg);}
+  .faq-a{max-height:0;overflow:hidden;transition:max-height 200ms ease-out;}
+  .faq-a p{color:var(--muted-foreground);font-size:15px;max-width:640px;padding-bottom:32px;}
+  .faq-item.open .faq-a{max-height:200px;}
+
+  /* FOOTER */
+  footer{padding:80px 0 40px;border-top:1px solid var(--border);}
+  .foot-grid{display:grid;grid-template-columns:1fr;gap:48px;padding-bottom:60px;}
+  @media(min-width:768px){.foot-grid{grid-template-columns:2fr 1fr 1fr;}}
+  .foot-logo{font-weight:800;font-size:22px;margin-bottom:16px;}
+  .foot-logo span{color:var(--accent);}
+  footer p{color:var(--muted-foreground);font-size:14px;max-width:320px;}
+  footer h5{font-family:var(--font-mono);font-size:11px;letter-spacing:0.15em;text-transform:uppercase;color:var(--muted-foreground);margin-bottom:18px;}
+  footer ul{list-style:none;}
+  footer li{margin-bottom:10px;font-size:14px;}
+  .foot-bottom{border-top:1px solid var(--border);padding-top:28px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;font-family:var(--font-mono);font-size:11px;color:var(--muted-foreground);letter-spacing:0.05em;}
+
+  .reveal{opacity:0;transform:translateY(24px);transition:opacity .6s var(--ease), transform .6s var(--ease);}
+  .reveal.show{opacity:1;transform:translateY(0);}
+
+  /* sticky mobile cta */
+  .sticky-cta{position:fixed;bottom:0;left:0;right:0;z-index:950;background:var(--background);border-top:1px solid var(--border);padding:14px 20px;display:flex;gap:14px;}
+  @media(min-width:860px){.sticky-cta{display:none;}}
+  .sticky-cta a{flex:1;text-align:center;padding:14px;font-family:var(--font-mono);font-size:12px;letter-spacing:0.1em;text-transform:uppercase;font-weight:600;border:1px solid var(--border);}
+  .sticky-cta .wa{color:var(--foreground);}
+  .sticky-cta .book{background:var(--accent);color:var(--accent-foreground);border-color:var(--accent);}
+  body{padding-bottom:76px;}
+  @media(min-width:860px){body{padding-bottom:0;}}
+
+  /* MOBILE — ajustes gerais de ritmo e toque */
+  @media(max-width:640px){
+    .section-head{padding:56px 0 36px;gap:14px;}
+    .section-head h2{font-size:clamp(30px,8vw,40px);}
+    .section-head p{font-size:15px;}
+    #servicos{padding-bottom:56px !important;}
+    #galeria{padding-bottom:56px !important;}
+    #faq{padding-bottom:80px !important;}
+    .testimonial{padding:64px 0;}
+    .testimonial blockquote{font-size:22px;}
+    .stat{padding:20px 10px;}
+    .stat b{font-size:26px;}
+    .stat span{font-size:9px;letter-spacing:0.06em;}
+    .step{padding:32px 22px;}
+    .service-row{padding:20px 4px;}
+    .service-row .name{font-size:18px;}
+    .service-row .price{font-size:17px;}
+    .faq-q{padding:24px 0;}
+    .faq-q h4{font-size:16px;}
+    .foot-grid{gap:36px;padding-bottom:36px;}
+    footer{padding:56px 0 32px;}
+    .foot-bottom{justify-content:flex-start;flex-direction:column;gap:6px;}
+    .strip{padding:14px 0;}
+    .marquee span{font-size:11px;}
+    nav ul{gap:28px;}
+  }
+  @media(max-width:400px){
+    .hero h1{font-size:clamp(36px,13vw,44px);}
+    .container{padding:0 18px;}
+  }
+  @media(max-width:640px){
+    /* ruído de fundo mais leve no mobile: menos custo de repaint */
+    body::before{opacity:0.02;}
+  }
+  @media(prefers-reduced-motion: reduce){
+    *{animation-duration:0.01ms !important;animation-iteration-count:1 !important;transition-duration:0.01ms !important;scroll-behavior:auto !important;}
+    .marquee{animation:none;}
+    .reveal{opacity:1;transform:none;}
+  }
+</style>
+</head>
+<body>
+
+<header id="header">
+  <div class="container nav-inner">
+    <div class="logo">FERRO<span>.</span></div>
+    <nav><ul id="navlist">
+      <li><a href="#servicos">Serviços</a></li>
+      <li><a href="#galeria">Galeria</a></li>
+      <li><a href="#faq">FAQ</a></li>
+      <li><a href="#marcar" class="btn btn-primary">Agendar<span class="underline"></span></a></li>
+    </ul></nav>
+    <button class="menu-btn" id="menuBtn">☰</button>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="hero-bg-text">FERRO</div>
+  <div class="container hero-inner">
+    <div class="label"><span class="bar"></span>Barbearia — Corte de precisão</div>
+    <h1 style="margin-top:24px;">O corte que<br>muda o <em>jogo.</em></h1>
+    <div class="hero-sub">
+      <p>Técnica apurada, ambiente cuidado e atendimento sem pressa. Marque agora e sinta a diferença de um corte feito com atenção de verdade.</p>
+      <div class="btn-row">
+        <a href="https://wa.me/5553999999999?text=Ol%C3%A1!%20Quero%20marcar%20um%20hor%C3%A1rio" class="btn btn-primary" target="_blank">WhatsApp<span class="underline"></span></a>
+        <a href="#marcar" class="btn btn-outline">Ver Agenda</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="strip">
+  <div class="marquee">
+    <span>CORTE NA NAVALHA</span><span class="accent">•</span><span>BARBA COMPLETA</span><span class="accent">•</span><span>HORÁRIO MARCADO</span><span class="accent">•</span><span>SEM ESPERA</span><span class="accent">•</span>
+    <span>CORTE NA NAVALHA</span><span class="accent">•</span><span>BARBA COMPLETA</span><span class="accent">•</span><span>HORÁRIO MARCADO</span><span class="accent">•</span><span>SEM ESPERA</span><span class="accent">•</span>
+  </div>
+</div>
+
+<section class="container">
+  <div class="section-head reveal">
+    <div class="label"><span class="bar"></span>Processo</div>
+    <h2>Simples, direto,<br>sem enrolação.</h2>
+  </div>
+  <div class="steps reveal">
+    <div class="step"><div class="n">01 / 04</div><h3>Você marca</h3><p>WhatsApp ou agenda online — escolhe o que for mais rápido pra você.</p></div>
+    <div class="step"><div class="n">02 / 04</div><h3>Você chega</h3><p>Sem fila, sem espera. Seu horário é reservado só pra você.</p></div>
+    <div class="step"><div class="n">03 / 04</div><h3>A gente corta</h3><p>Técnica apurada, atenção total a cada detalhe do corte.</p></div>
+    <div class="step"><div class="n">04 / 04</div><h3>Você sai diferente</h3><p>Resultado consistente, sempre no padrão que você espera.</p></div>
+  </div>
+</section>
+
+<section class="container" id="servicos" style="padding-bottom:100px;">
+  <div class="section-head reveal">
+    <div class="label"><span class="bar"></span>Tabela</div>
+    <h2>Serviços</h2>
+  </div>
+  <div class="services-grid reveal">
+    <div class="service-row"><div><div class="name">Corte clássico</div><div class="desc">TESOURA + MÁQUINA — ACABAMENTO NA NAVALHA</div></div><div class="price">R$ 45</div></div>
+    <div class="service-row"><div><div class="name">Barba completa</div><div class="desc">TOALHA QUENTE — NAVALHA — FINALIZAÇÃO</div></div><div class="price">R$ 35</div></div>
+    <div class="service-row"><div><div class="name">Corte + Barba</div><div class="desc">O COMBO COMPLETO DA CASA</div></div><div class="price">R$ 70</div></div>
+    <div class="service-row"><div><div class="name">Sobrancelha</div><div class="desc">DESIGN NA NAVALHA</div></div><div class="price">R$ 15</div></div>
+  </div>
+</section>
+
+<section class="reveal">
+  <div class="stats">
+    <div class="stat"><b>4.9</b><span>Avaliação média</span></div>
+    <div class="stat"><b>12+</b><span>Anos de ofício</span></div>
+    <div class="stat"><b>3</b><span>Barbeiros na casa</span></div>
+  </div>
+</section>
+
+<section class="container testimonial reveal">
+  <div class="label"><span class="bar"></span>Depoimento</div>
+  <blockquote style="margin-top:32px;">"Marco pelo WhatsApp e já sei que não vou esperar. Ambiente diferenciado, atendimento que faz a diferença."</blockquote>
+  <div class="who">— Rafael M., cliente fixo</div>
+</section>
+
+<section class="container" id="galeria" style="padding-bottom:100px;">
+  <div class="section-head reveal">
+    <div class="label"><span class="bar"></span>Ambiente</div>
+    <h2>Galeria</h2>
+  </div>
+  <div class="gallery reveal">
+    <a href="#"><img src="https://images.unsplash.com/photo-1599351431202-1e0f0137899a?w=500&q=80&auto=format" alt="Corte 1" loading="lazy" decoding="async" width="500" height="280"></a>
+    <a href="#"><img src="https://images.unsplash.com/photo-1622286342621-4bd786c2447c?w=500&q=80&auto=format" alt="Corte 2" loading="lazy" decoding="async" width="500" height="280"></a>
+    <a href="#"><img src="https://images.unsplash.com/photo-1503951914875-452162b0f3f1?w=500&q=80&auto=format" alt="Corte 3" loading="lazy" decoding="async" width="500" height="280"></a>
+    <a href="#"><img src="https://images.unsplash.com/photo-1585747860715-2ba37e788b70?w=500&q=80&auto=format" alt="Ferramentas" loading="lazy" decoding="async" width="500" height="280"></a>
+  </div>
+</section>
+
+<section class="container cta" id="marcar">
+  <div class="cta-num">02</div>
+  <div class="cta-content reveal">
+    <div class="label"><span class="bar"></span>Vagas limitadas essa semana</div>
+    <h2 style="margin-top:24px;">Bora marcar<br>seu <em>horário?</em></h2>
+    <div class="cta-options">
+      <div class="cta-opt">
+        <div class="label"><span class="bar"></span>Opção 01</div>
+        <h4>WhatsApp</h4>
+        <p>Resposta rápida, confirma na hora com nosso time.</p>
+        <a href="https://wa.me/5553999999999?text=Ol%C3%A1!%20Quero%20marcar%20um%20hor%C3%A1rio" class="btn btn-primary" target="_blank">Chamar agora<span class="underline"></span></a>
+      </div>
+      <div class="cta-opt">
+        <div class="label"><span class="bar"></span>Opção 02</div>
+        <h4>Agenda Online</h4>
+        <p>Escolha o dia e horário direto na agenda.</p>
+        <a href="#" class="btn btn-primary" target="_blank"><!-- PERSONALIZAR: link real de agendamento -->Ver agenda<span class="underline"></span></a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="container" id="faq" style="padding-bottom:120px;">
+  <div class="section-head reveal">
+    <div class="label"><span class="bar"></span>Dúvidas</div>
+    <h2>Perguntas<br>frequentes</h2>
+  </div>
+  <div class="reveal">
+    <div class="faq-item">
+      <div class="faq-q"><h4>Preciso agendar horário?</h4><span class="faq-icon">+</span></div>
+      <div class="faq-a"><p>Recomendamos agendar pelo WhatsApp ou pela agenda online pra garantir seu horário sem espera.</p></div>
+    </div>
+    <div class="faq-item">
+      <div class="faq-q"><h4>Vocês atendem sem hora marcada?</h4><span class="faq-icon">+</span></div>
+      <div class="faq-a"><p>Dependendo do movimento do dia, sim. Mas o ideal é marcar com antecedência.</p></div>
+    </div>
+    <div class="faq-item">
+      <div class="faq-q"><h4>Quais formas de pagamento vocês aceitam?</h4><span class="faq-icon">+</span></div>
+      <div class="faq-a"><p>Pix, cartão de débito, crédito e dinheiro. <!-- PERSONALIZAR: confirmar formas de pagamento reais --></p></div>
+    </div>
+    <div class="faq-item">
+      <div class="faq-q"><h4>Onde vocês ficam localizados?</h4><span class="faq-icon">+</span></div>
+      <div class="faq-a"><p><!-- PERSONALIZAR: endereço real --> Rua Exemplo, 123 — Centro. Estacionamento próprio na frente.</p></div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="container">
+    <div class="foot-grid">
+      <div>
+        <div class="foot-logo">FERRO<span>.</span></div>
+        <p>Corte, barba e acabamento com técnica e precisão. <!-- PERSONALIZAR: bairro/cidade --></p>
+      </div>
+      <div>
+        <h5>Contato</h5>
+        <ul>
+          <li>(53) 99999-9999</li>
+          <li>contato@ferrobarbearia.com.br</li>
+        </ul>
+      </div>
+      <div>
+        <h5>Horário</h5>
+        <ul>
+          <li>Seg–Sáb: 9h às 20h</li>
+          <li>Domingo: fechado</li>
+        </ul>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>© 2026 FERRO BARBEARIA</span>
+      <span>TODOS OS DIREITOS RESERVADOS</span>
+    </div>
+  </div>
+</footer>
+
+<div class="sticky-cta">
+  <a href="https://wa.me/5553999999999?text=Ol%C3%A1!%20Quero%20marcar%20um%20hor%C3%A1rio" class="wa" target="_blank">WhatsApp</a>
+  <a href="#marcar" class="book">Agendar</a>
+</div>
+
+<script>
+  const header=document.getElementById('header');
+  window.addEventListener('scroll',()=>{header.classList.toggle('scrolled',window.scrollY>40);});
+  const menuBtn=document.getElementById('menuBtn');
+  const navlist=document.getElementById('navlist');
+  menuBtn.addEventListener('click',()=>navlist.classList.toggle('open'));
+  navlist.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>navlist.classList.remove('open')));
+
+  document.querySelectorAll('.faq-item').forEach(item=>{
+    item.querySelector('.faq-q').addEventListener('click',()=>{
+      const wasOpen=item.classList.contains('open');
+      document.querySelectorAll('.faq-item').forEach(i=>i.classList.remove('open'));
+      if(!wasOpen)item.classList.add('open');
+    });
+  });
+
+  const obs=new IntersectionObserver((entries)=>{
+    entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('show');obs.unobserve(e.target);}});
+  },{threshold:0.12, rootMargin:'-50px'});
+  document.querySelectorAll('.reveal').forEach(el=>obs.observe(el));
+</script>
+</body>
+</html>
